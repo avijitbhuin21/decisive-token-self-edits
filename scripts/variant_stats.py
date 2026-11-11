@@ -116,11 +116,11 @@ def size_tables(specs: list[str], out_dir: str | None):
     """Per-model-size held-out totals and sign-flip tests vs decisive; specs are LABEL=RUN_DIR."""
     import os
     net = lambda r: r["test_fixed"] - r["test_broke"]
-    names = {"decisive": "Decisive token", "rpos": "Random position", "noise": "Norm-matched noise",
-             "cross": "Other template's edits"}
+    names = {"decisive": "Decisive token", "rpos": "Random position", "noise": "Noise",
+             "cross": "Other template"}
     out = {}
     lines = [r"\begin{tabular}{llrrrl}", r"\toprule",
-             r"Model & Edits & Units & Greedy pass (before$\to$after) & Fixed / broke & Decisive better / worse ($p$) \\"]
+             r"Model & Edits & Units & Greedy pass & Fixed / broke & Decisive $>$ / $<$ ($p$) \\"]
     for spec in specs:
         label, d = spec.split("=", 1)
         rows = [json.loads(l) for l in open(f"{d}/results_logic.jsonl")]
@@ -128,6 +128,22 @@ def size_tables(specs: list[str], out_dir: str | None):
         for r in rows:
             unit[(r["seed"], r["template"], r["scale"])][r["cfg"]] = r
         res = {"templates": len({r["template"] for r in rows}), "seeds": sorted({r["seed"] for r in rows})}
+        qual = None
+        if os.path.exists(f"{d}/screen.jsonl"):
+            scr = [json.loads(l) for l in open(f"{d}/screen.jsonl")]
+            res["screen_variants"] = len(scr)
+            res["screen_greedy_pass"] = sum(r["greedy"]["hidden"] for r in scr)
+            pairs = defaultdict(int)
+            for r in scr:
+                pairs[r["template"]] += (not r["greedy"]["hidden"]) and any(s["hidden"] for s in r["samples"])
+            qual = {t for t, n in pairs.items() if n >= 3}
+            res["qualifying_templates"], res["qualifying_pairs"] = len(qual), sum(pairs[t] for t in qual)
+        for m in ("decisive", "rpos"):
+            if os.path.exists(f"{d}/episodes_{m}_logic.jsonl"):
+                E = list({e["task_id"]: e for e in map(json.loads, open(f"{d}/episodes_{m}_logic.jsonl"))}.values())
+                if qual is not None:
+                    E = [e for e in E if e["template"] in qual]
+                res[f"episodes_{m}"] = {"pairs": len(E), "fixed": sum(e["fixed"] for e in E)}
         print(f"\n== {label} ({d}): {res['templates']} templates, seeds {res['seeds']} ==")
         lines.append(r"\midrule")
         first = True
