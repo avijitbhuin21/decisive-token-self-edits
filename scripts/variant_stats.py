@@ -112,12 +112,72 @@ def write_tex(rows, unit, out_dir: str, screen: str, episodes_dir: str):
     print(f"wrote {out_dir}/tab_variants.tex, tab_variants_template.tex, variants.json")
 
 
+def size_tables(specs: list[str], out_dir: str | None):
+    """Per-model-size held-out totals and sign-flip tests vs decisive; specs are LABEL=RUN_DIR."""
+    import os
+    net = lambda r: r["test_fixed"] - r["test_broke"]
+    names = {"decisive": "Decisive token", "rpos": "Random position", "noise": "Norm-matched noise",
+             "cross": "Other template's edits"}
+    out = {}
+    lines = [r"\begin{tabular}{llrrrl}", r"\toprule",
+             r"Model & Edits & Units & Greedy pass (before$\to$after) & Fixed / broke & Decisive better / worse ($p$) \\"]
+    for spec in specs:
+        label, d = spec.split("=", 1)
+        rows = [json.loads(l) for l in open(f"{d}/results_logic.jsonl")]
+        unit = defaultdict(dict)
+        for r in rows:
+            unit[(r["seed"], r["template"], r["scale"])][r["cfg"]] = r
+        res = {"templates": len({r["template"] for r in rows}), "seeds": sorted({r["seed"] for r in rows})}
+        print(f"\n== {label} ({d}): {res['templates']} templates, seeds {res['seeds']} ==")
+        lines.append(r"\midrule")
+        first = True
+        for scale in sorted({r["scale"] for r in rows}, reverse=True):
+            for cfg in ("decisive", "rpos", "noise", "cross"):
+                rs = [r for r in rows if r["cfg"] == cfg and r["scale"] == scale]
+                if not rs:
+                    continue
+                n = sum(r["test_n"] for r in rs)
+                t = {"units": len(rs), "variants": n, "greedy_base": sum(r["test_greedy_base"] for r in rs),
+                     "greedy_after": sum(r["test_greedy_after"] for r in rs),
+                     "fixed": sum(r["test_fixed"] for r in rs), "broke": sum(r["test_broke"] for r in rs),
+                     "d_rate": float(np.mean([r["test_rate_after"] - r["test_rate_base"] for r in rs]))}
+                if cfg != "decisive":
+                    dd = [net(c["decisive"]) - net(c[cfg]) for (s, tm, sc), c in unit.items()
+                          if sc == scale and "decisive" in c and cfg in c]
+                    t["vs_decisive"] = {"n": len(dd), "mean": float(np.mean(dd)), "wins": int(sum(x > 0 for x in dd)),
+                                        "losses": int(sum(x < 0 for x in dd)), "p": signflip_p(dd)}
+                res[f"{cfg}_{scale}"] = t
+                vs = t.get("vs_decisive")
+                print(f"x{scale} {cfg:8s} units={t['units']:2d} greedy {t['greedy_base']:3d}->{t['greedy_after']:3d}/{n:3d} "
+                      f"fixed {t['fixed']:3d} broke {t['broke']:2d} d_rate {t['d_rate']:+.3f}"
+                      + (f" | decisive better/worse {vs['wins']}/{vs['losses']} p={vs['p']:.4f}" if vs else ""))
+                if scale == 1.0:
+                    pv = "$<$0.001" if vs and vs["p"] < 0.001 else (f"{vs['p']:.3f}" if vs else "")
+                    test = f"{vs['wins']} / {vs['losses']} ({pv})" if vs else "--"
+                    lab = label if first else ""
+                    first = False
+                    lines.append(rf"{lab} & {names[cfg]} & {t['units']} & {t['greedy_base']}/{n} $\to$ "
+                                 rf"{t['greedy_after']}/{n} & {t['fixed']} / {t['broke']} & {test} \\")
+        out[label] = res
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+        open(f"{out_dir}/tab_sizes.tex", "w").write("\n".join(lines) + "\n")
+        json.dump(out, open(f"{out_dir}/sizes.json", "w"), indent=1)
+        print(f"wrote {out_dir}/tab_sizes.tex, sizes.json")
+
+
 def main():
     """Summarize the variant transfer runs: totals per config and paired tests between configs."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="runs/variants/results_logic.jsonl")
     ap.add_argument("--tex", help="directory to write paper tables into, e.g. paper/generated")
+    ap.add_argument("--sizes", nargs="+", metavar="LABEL=DIR",
+                    help="only print/write the per-model-size comparison (tab_sizes.tex) for these run dirs")
     args = ap.parse_args()
+    if args.sizes:
+        size_tables(args.sizes, args.tex)
+        return
 
     rows = [json.loads(l) for l in open(args.results)]
     unit = defaultdict(dict)

@@ -1,3 +1,5 @@
+import os
+
 import numpy as np
 import torch
 from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
@@ -19,6 +21,9 @@ class TorchModel:
     def __init__(self, model_id: str, thinking: bool = False, dtype=torch.bfloat16):
         self.tok = AutoTokenizer.from_pretrained(model_id)
         self.tok.padding_side = "left"
+        if os.environ.get("SELFEDIT_CUDA_MEM_FRAC"):
+            # Windows spills to system RAM instead of OOM-ing; a cap makes parallel jobs reuse their cache.
+            torch.cuda.set_per_process_memory_fraction(float(os.environ["SELFEDIT_CUDA_MEM_FRAC"]))
         try:
             self.model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype, device_map="cuda")
         except ValueError:

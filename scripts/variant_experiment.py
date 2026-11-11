@@ -72,6 +72,7 @@ def main():
     ap.add_argument("--min-pairs", type=int, default=0)
     ap.add_argument("--model")
     ap.add_argument("--out", default="runs/variants")
+    ap.add_argument("--episodes-only", action="store_true", help="run the edit episodes, then stop before evaluation")
     args = ap.parse_args()
 
     tag = "_logic" if args.logic else ""
@@ -92,6 +93,8 @@ def main():
     meths = ["decisive"] + (["rpos"] if "rpos" in args.configs else [])
     eps = {meth: run_episodes(m, fe, rows, tasks, meth, args, f"{args.out}/episodes_{meth}{tag}.jsonl", ddir)
            for meth in meths}
+    if args.episodes_only:
+        return
 
     t0 = time.time()
     names = sorted(groups)
