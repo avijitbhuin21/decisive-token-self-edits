@@ -36,7 +36,7 @@ class TorchModel:
         self.eos_ids = set(eos if isinstance(eos, list) else [eos]) | {self.tok.eos_token_id}
         self.eos = self.tok.eos_token_id
         self.pad_id = self.tok.pad_token_id if self.tok.pad_token_id is not None else next(iter(self.eos_ids))
-        self.batch = 64
+        self.batch = int(os.environ.get("SELFEDIT_BATCH", 64))
 
     def prompt_ids(self, messages: list[dict]) -> list[int]:
         """Tokenize a chat history into the generation prompt's token ids."""
