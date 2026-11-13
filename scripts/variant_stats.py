@@ -131,13 +131,25 @@ def size_tables(specs: list[str], out_dir: str | None):
         qual = None
         if os.path.exists(f"{d}/screen.jsonl"):
             scr = [json.loads(l) for l in open(f"{d}/screen.jsonl")]
-            res["screen_variants"] = len(scr)
-            res["screen_greedy_pass"] = sum(r["greedy"]["hidden"] for r in scr)
-            pairs = defaultdict(int)
+            pairs, qual_all = defaultdict(int), set()
             for r in scr:
                 pairs[r["template"]] += (not r["greedy"]["hidden"]) and any(s["hidden"] for s in r["samples"])
-            qual = {t for t, n in pairs.items() if n >= 3}
-            res["qualifying_templates"], res["qualifying_pairs"] = len(qual), sum(pairs[t] for t in qual)
+            # Task ids are template_index * 100 + variant, and the original 32 templates come first.
+            for part, keep in (("orig", lambda r: r["task_id"] < 3200), ("new", lambda r: r["task_id"] >= 3200), ("all", lambda r: True)):
+                rs = [r for r in scr if keep(r)]
+                if not rs:
+                    continue
+                q = {t for t in {r["template"] for r in rs} if pairs[t] >= 3}
+                res[f"screen_{part}"] = {"templates": len({r["template"] for r in rs}), "variants": len(rs),
+                                         "greedy_pass": sum(r["greedy"]["hidden"] for r in rs),
+                                         "qualifying_templates": len(q), "qualifying_pairs": sum(pairs[t] for t in q)}
+                if part == "all":
+                    qual_all = q
+            res["screen_variants"] = res["screen_orig"]["variants"]
+            res["screen_greedy_pass"] = res["screen_orig"]["greedy_pass"]
+            res["qualifying_templates"] = res["screen_all"]["qualifying_templates"]
+            res["qualifying_pairs"] = res["screen_all"]["qualifying_pairs"]
+            qual = qual_all
         for m in ("decisive", "rpos"):
             if os.path.exists(f"{d}/episodes_{m}_logic.jsonl"):
                 E = list({e["task_id"]: e for e in map(json.loads, open(f"{d}/episodes_{m}_logic.jsonl"))}.values())

@@ -16,5 +16,15 @@ Model & Edits & Units & Greedy pass & Fixed / broke & Decisive $>$ / $<$ ($p$) \
  & Random position & 33 & 91/312 $\to$ 254/312 & 169 / 6 & 3 / 14 (0.020) \\
  & Noise & 33 & 90/312 $\to$ 91/312 & 4 / 3 & 29 / 1 ($<$0.001) \\
  & Other template & 33 & 90/312 $\to$ 103/312 & 32 / 19 & 26 / 1 ($<$0.001) \\
+\midrule
+4B (PyTorch) & Decisive token & 32 & 158/308 $\to$ 193/308 & 72 / 37 & -- \\
+ & Random position & 33 & 164/318 $\to$ 200/318 & 68 / 32 & 7 / 8 (1.000) \\
+ & Noise & 32 & 158/308 $\to$ 162/308 & 7 / 3 & 23 / 6 (0.083) \\
+ & Other template & 32 & 158/308 $\to$ 145/308 & 15 / 28 & 25 / 5 (0.018) \\
+\midrule
+9B (PyTorch) & Decisive token & 25 & 43/244 $\to$ 144/244 & 122 / 21 & -- \\
+ & Random position & 22 & 43/214 $\to$ 124/214 & 101 / 20 & 6 / 9 (0.838) \\
+ & Noise & 25 & 43/244 $\to$ 37/244 & 2 / 8 & 20 / 4 ($<$0.001) \\
+ & Other template & 25 & 43/244 $\to$ 56/244 & 26 / 13 & 19 / 4 ($<$0.001) \\
 \bottomrule
 \end{tabular}

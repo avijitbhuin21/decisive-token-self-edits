@@ -6,6 +6,20 @@
    1,
    2
   ],
+  "screen_orig": {
+   "templates": 32,
+   "variants": 447,
+   "greedy_pass": 226,
+   "qualifying_templates": 16,
+   "qualifying_pairs": 123
+  },
+  "screen_all": {
+   "templates": 32,
+   "variants": 447,
+   "greedy_pass": 226,
+   "qualifying_templates": 16,
+   "qualifying_pairs": 123
+  },
   "screen_variants": 447,
   "screen_greedy_pass": 226,
   "qualifying_templates": 16,
@@ -140,10 +154,31 @@
    1,
    2
   ],
+  "screen_orig": {
+   "templates": 32,
+   "variants": 447,
+   "greedy_pass": 229,
+   "qualifying_templates": 16,
+   "qualifying_pairs": 122
+  },
+  "screen_new": {
+   "templates": 19,
+   "variants": 266,
+   "greedy_pass": 8,
+   "qualifying_templates": 5,
+   "qualifying_pairs": 41
+  },
+  "screen_all": {
+   "templates": 51,
+   "variants": 713,
+   "greedy_pass": 237,
+   "qualifying_templates": 21,
+   "qualifying_pairs": 163
+  },
   "screen_variants": 447,
   "screen_greedy_pass": 229,
-  "qualifying_templates": 16,
-  "qualifying_pairs": 122,
+  "qualifying_templates": 21,
+  "qualifying_pairs": 163,
   "episodes_decisive": {
    "pairs": 122,
    "fixed": 91
@@ -274,10 +309,31 @@
    1,
    2
   ],
+  "screen_orig": {
+   "templates": 32,
+   "variants": 447,
+   "greedy_pass": 314,
+   "qualifying_templates": 12,
+   "qualifying_pairs": 107
+  },
+  "screen_new": {
+   "templates": 19,
+   "variants": 266,
+   "greedy_pass": 40,
+   "qualifying_templates": 10,
+   "qualifying_pairs": 58
+  },
+  "screen_all": {
+   "templates": 51,
+   "variants": 713,
+   "greedy_pass": 354,
+   "qualifying_templates": 22,
+   "qualifying_pairs": 165
+  },
   "screen_variants": 447,
   "screen_greedy_pass": 314,
-  "qualifying_templates": 12,
-  "qualifying_pairs": 107,
+  "qualifying_templates": 22,
+  "qualifying_pairs": 165,
   "episodes_decisive": {
    "pairs": 107,
    "fixed": 86
@@ -398,6 +454,316 @@
     "wins": 29,
     "losses": 1,
     "p": 4.999750012499375e-05
+   }
+  }
+ },
+ "4B (PyTorch)": {
+  "templates": 12,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "screen_orig": {
+   "templates": 32,
+   "variants": 447,
+   "greedy_pass": 432,
+   "qualifying_templates": 1,
+   "qualifying_pairs": 5
+  },
+  "screen_new": {
+   "templates": 19,
+   "variants": 266,
+   "greedy_pass": 162,
+   "qualifying_templates": 11,
+   "qualifying_pairs": 66
+  },
+  "screen_all": {
+   "templates": 51,
+   "variants": 713,
+   "greedy_pass": 594,
+   "qualifying_templates": 12,
+   "qualifying_pairs": 71
+  },
+  "screen_variants": 447,
+  "screen_greedy_pass": 432,
+  "qualifying_templates": 12,
+  "qualifying_pairs": 71,
+  "episodes_decisive": {
+   "pairs": 71,
+   "fixed": 42
+  },
+  "episodes_rpos": {
+   "pairs": 71,
+   "fixed": 44
+  },
+  "decisive_1.0": {
+   "units": 32,
+   "variants": 308,
+   "greedy_base": 158,
+   "greedy_after": 193,
+   "fixed": 72,
+   "broke": 37,
+   "d_rate": 0.026367187499999993
+  },
+  "rpos_1.0": {
+   "units": 33,
+   "variants": 318,
+   "greedy_base": 164,
+   "greedy_after": 200,
+   "fixed": 68,
+   "broke": 32,
+   "d_rate": 0.040719696969696954,
+   "vs_decisive": {
+    "n": 31,
+    "mean": -0.03225806451612903,
+    "wins": 7,
+    "losses": 8,
+    "p": 1.0
+   }
+  },
+  "noise_1.0": {
+   "units": 32,
+   "variants": 308,
+   "greedy_base": 158,
+   "greedy_after": 162,
+   "fixed": 7,
+   "broke": 3,
+   "d_rate": 0.001953124999999994,
+   "vs_decisive": {
+    "n": 32,
+    "mean": 0.96875,
+    "wins": 23,
+    "losses": 6,
+    "p": 0.08309584520773962
+   }
+  },
+  "cross_1.0": {
+   "units": 32,
+   "variants": 308,
+   "greedy_base": 158,
+   "greedy_after": 145,
+   "fixed": 15,
+   "broke": 28,
+   "d_rate": -0.003125000000000002,
+   "vs_decisive": {
+    "n": 32,
+    "mean": 1.5,
+    "wins": 25,
+    "losses": 5,
+    "p": 0.01814909254537273
+   }
+  },
+  "decisive_0.5": {
+   "units": 32,
+   "variants": 308,
+   "greedy_base": 158,
+   "greedy_after": 203,
+   "fixed": 65,
+   "broke": 20,
+   "d_rate": 0.0392578125
+  },
+  "rpos_0.5": {
+   "units": 33,
+   "variants": 318,
+   "greedy_base": 164,
+   "greedy_after": 207,
+   "fixed": 61,
+   "broke": 18,
+   "d_rate": 0.037878787878787866,
+   "vs_decisive": {
+    "n": 31,
+    "mean": 0.0967741935483871,
+    "wins": 11,
+    "losses": 7,
+    "p": 0.9028548572571371
+   }
+  },
+  "noise_0.5": {
+   "units": 32,
+   "variants": 308,
+   "greedy_base": 158,
+   "greedy_after": 160,
+   "fixed": 6,
+   "broke": 4,
+   "d_rate": 0.007031250000000001,
+   "vs_decisive": {
+    "n": 32,
+    "mean": 1.34375,
+    "wins": 24,
+    "losses": 4,
+    "p": 0.004099795010249488
+   }
+  },
+  "cross_0.5": {
+   "units": 32,
+   "variants": 308,
+   "greedy_base": 158,
+   "greedy_after": 156,
+   "fixed": 16,
+   "broke": 18,
+   "d_rate": -0.0058593750000000035,
+   "vs_decisive": {
+    "n": 32,
+    "mean": 1.46875,
+    "wins": 23,
+    "losses": 4,
+    "p": 0.0029498525073746312
+   }
+  }
+ },
+ "9B (PyTorch)": {
+  "templates": 9,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "screen_orig": {
+   "templates": 32,
+   "variants": 447,
+   "greedy_pass": 418,
+   "qualifying_templates": 1,
+   "qualifying_pairs": 15
+  },
+  "screen_new": {
+   "templates": 19,
+   "variants": 266,
+   "greedy_pass": 169,
+   "qualifying_templates": 8,
+   "qualifying_pairs": 74
+  },
+  "screen_all": {
+   "templates": 51,
+   "variants": 713,
+   "greedy_pass": 587,
+   "qualifying_templates": 9,
+   "qualifying_pairs": 89
+  },
+  "screen_variants": 447,
+  "screen_greedy_pass": 418,
+  "qualifying_templates": 9,
+  "qualifying_pairs": 89,
+  "episodes_decisive": {
+   "pairs": 89,
+   "fixed": 65
+  },
+  "episodes_rpos": {
+   "pairs": 89,
+   "fixed": 62
+  },
+  "decisive_1.0": {
+   "units": 25,
+   "variants": 244,
+   "greedy_base": 43,
+   "greedy_after": 144,
+   "fixed": 122,
+   "broke": 21,
+   "d_rate": 0.17024999999999998
+  },
+  "rpos_1.0": {
+   "units": 22,
+   "variants": 214,
+   "greedy_base": 43,
+   "greedy_after": 124,
+   "fixed": 101,
+   "broke": 20,
+   "d_rate": 0.18778409090909093,
+   "vs_decisive": {
+    "n": 22,
+    "mean": 0.13636363636363635,
+    "wins": 6,
+    "losses": 9,
+    "p": 0.8376081195940203
+   }
+  },
+  "noise_1.0": {
+   "units": 25,
+   "variants": 244,
+   "greedy_base": 43,
+   "greedy_after": 37,
+   "fixed": 2,
+   "broke": 8,
+   "d_rate": 0.011500000000000002,
+   "vs_decisive": {
+    "n": 25,
+    "mean": 4.28,
+    "wins": 20,
+    "losses": 4,
+    "p": 0.000199990000499975
+   }
+  },
+  "cross_1.0": {
+   "units": 25,
+   "variants": 244,
+   "greedy_base": 43,
+   "greedy_after": 56,
+   "fixed": 26,
+   "broke": 13,
+   "d_rate": 0.023,
+   "vs_decisive": {
+    "n": 25,
+    "mean": 3.52,
+    "wins": 19,
+    "losses": 4,
+    "p": 0.000599970001499925
+   }
+  },
+  "decisive_0.5": {
+   "units": 25,
+   "variants": 244,
+   "greedy_base": 43,
+   "greedy_after": 143,
+   "fixed": 116,
+   "broke": 16,
+   "d_rate": 0.17799999999999996
+  },
+  "rpos_0.5": {
+   "units": 22,
+   "variants": 214,
+   "greedy_base": 43,
+   "greedy_after": 136,
+   "fixed": 107,
+   "broke": 14,
+   "d_rate": 0.18977272727272723,
+   "vs_decisive": {
+    "n": 22,
+    "mean": -0.22727272727272727,
+    "wins": 2,
+    "losses": 7,
+    "p": 0.3093345332733363
+   }
+  },
+  "noise_0.5": {
+   "units": 25,
+   "variants": 244,
+   "greedy_base": 43,
+   "greedy_after": 38,
+   "fixed": 1,
+   "broke": 6,
+   "d_rate": 0.021,
+   "vs_decisive": {
+    "n": 25,
+    "mean": 4.2,
+    "wins": 19,
+    "losses": 2,
+    "p": 0.00024998750062496874
+   }
+  },
+  "cross_0.5": {
+   "units": 25,
+   "variants": 244,
+   "greedy_base": 43,
+   "greedy_after": 61,
+   "fixed": 29,
+   "broke": 11,
+   "d_rate": 0.055999999999999994,
+   "vs_decisive": {
+    "n": 25,
+    "mean": 3.28,
+    "wins": 19,
+    "losses": 3,
+    "p": 0.00024998750062496874
    }
   }
  }
