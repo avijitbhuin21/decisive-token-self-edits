@@ -1,6 +1,19 @@
 # selfedit
 
-Paper: **Finding the Decisive Token Is Not Enough: Rank-One Self-Edits Repair Code Locally but Do Not Transfer** — Avijit Bhuin ([`paper/main.pdf`](paper/main.pdf)).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24740163.svg)](https://doi.org/10.5281/zenodo.24740163)
+
+Paper: **Rank-One Self-Edits Transfer Within a Problem Family, Not Across Tasks: Finding the Decisive Token Is Not What Makes Them Work** — Avijit Bhuin ([`paper/main.pdf`](paper/main.pdf); preprint on Zenodo: [10.5281/zenodo.24740163](https://doi.org/10.5281/zenodo.24740163)).
+
+```bibtex
+@misc{bhuin2026rankone,
+  author    = {Bhuin, Avijit},
+  title     = {Rank-One Self-Edits Transfer Within a Problem Family, Not Across Tasks: Finding the Decisive Token Is Not What Makes Them Work},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24740163},
+  url       = {https://doi.org/10.5281/zenodo.24740163}
+}
+```
 
 Regenerate every number and table in the paper from the logs in `runs/`, then build:
 ```

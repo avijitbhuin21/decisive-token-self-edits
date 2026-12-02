@@ -178,6 +178,7 @@ A binary search over forced prefixes finds the token decision that separates a f
 \section*{Reproducibility and AI assistance}
 All code, run logs, and edit deltas are available at\\
 \url{https://github.com/avijitbhuin21/decisive-token-self-edits}.\\
+This preprint is archived on Zenodo as \href{https://doi.org/10.5281/zenodo.24740163}{doi:10.5281/zenodo.24740163}.\\
 \sloppy
 The MBPP+ numbers are regenerated from the logs by \texttt{scripts/paper\_stats.py}, and the template numbers by \texttt{scripts/variant\_stats.py} (with \texttt{-{}-sizes} for Table~\ref{tab:sizes}). The templates are defined in \texttt{selfedit/variants.py}. The MBPP+ and main template experiments were run on a single Apple M5 laptop with MLX. The model-size runs (\texttt{runs/sizes/}) used a single NVIDIA RTX 5090 with PyTorch and Hugging Face transformers (\texttt{selfedit/torch\_backend.py}). An AI coding assistant helped write the experiment code and draft this paper. The author reviewed all analyses and takes responsibility for the content.
 
